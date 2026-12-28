@@ -1,0 +1,257 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: brand · redesign: full
+ * paper: light · accent: warm · display: grotesk-heavy · body: Inter
+ * nav: shell kept (navbar / login split) · signature: steering-wheel mark and road-dash edge · states: hover, active, disabled, focus-visible, error, success
+ * axes: light/grotesk-heavy/warm · posture: split login, stacked home · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: S, generic driving-school copy; led with the steering-wheel mark and the road-dash edge instead of a stock hero */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* Bootstrap as grid/utilities only: its palette, type and radii come from the tokens above. */
+:root {
+	--bs-primary: var(--color-navy);
+	--bs-primary-rgb: 14, 58, 77;
+	--bs-secondary: var(--color-muted);
+	--bs-success: var(--color-success);
+	--bs-danger: var(--color-error);
+	--bs-body-bg: var(--color-paper);
+	--bs-body-color: var(--color-ink);
+	--bs-font-sans-serif: var(--font-body);
+	--bs-link-color: var(--color-navy);
+	--bs-link-hover-color: var(--color-navy-dark);
+	--bs-border-radius: var(--radius-card);
+	--bs-border-radius-sm: var(--space-xs);
+	--bs-border-radius-lg: var(--space-sm);
+}
+
+body { background: var(--color-paper); }
+h1, h2, h3 { font-family: var(--font-display), sans-serif; color: var(--color-navy); }
+.lead { color: var(--color-muted); }
+
+/* Dark surfaces keep a visible focus ring in the signal colour. */
+.ae-login-brand :focus-visible,
+.navbar-ae :focus-visible,
+.ae-footer :focus-visible { outline-color: var(--color-focus-dark); }
+
+/* --- Buttons --- */
+.btn-primary {
+	--bs-btn-bg: var(--color-navy);
+	--bs-btn-border-color: var(--color-navy);
+	--bs-btn-hover-bg: var(--color-navy-dark);
+	--bs-btn-hover-border-color: var(--color-navy-dark);
+	--bs-btn-active-bg: var(--color-navy-dark);
+	--bs-btn-active-border-color: var(--color-navy-dark);
+	--bs-btn-disabled-bg: var(--color-muted);
+	--bs-btn-disabled-border-color: var(--color-muted);
+	font-weight: 600;
+}
+.btn-primary:active { transform: translateY(1px); }
+
+.btn-ae {
+	--bs-btn-bg: var(--color-accent);
+	--bs-btn-border-color: var(--color-accent);
+	--bs-btn-color: var(--color-accent-ink);
+	--bs-btn-hover-bg: var(--color-accent-dark);
+	--bs-btn-hover-border-color: var(--color-accent-dark);
+	--bs-btn-hover-color: var(--color-accent-ink);
+	--bs-btn-active-bg: var(--color-accent-dark);
+	--bs-btn-active-border-color: var(--color-accent-dark);
+	--bs-btn-active-color: var(--color-accent-ink);
+	--bs-btn-disabled-bg: var(--color-muted);
+	--bs-btn-disabled-border-color: var(--color-muted);
+	--bs-btn-disabled-color: var(--color-surface);
+	font-weight: 700;
+}
+.btn-ae:active { transform: translateY(1px); }
+
+.btn-outline-ae {
+	--bs-btn-color: var(--color-navy);
+	--bs-btn-border-color: var(--color-navy);
+	--bs-btn-hover-bg: var(--color-navy);
+	--bs-btn-hover-border-color: var(--color-navy);
+	--bs-btn-hover-color: var(--color-surface);
+	--bs-btn-active-bg: var(--color-navy-dark);
+	--bs-btn-active-border-color: var(--color-navy-dark);
+	--bs-btn-active-color: var(--color-surface);
+	--bs-btn-disabled-color: var(--color-muted);
+	--bs-btn-disabled-border-color: var(--color-rule);
+	font-weight: 600;
+}
+.btn-link { text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+
+/* --- Forms --- */
+.form-control { border-color: var(--color-rule); padding: var(--space-sm) var(--space-md); }
+.form-control:focus { border-color: var(--color-navy); box-shadow: 0 0 0 0.25rem color-mix(in oklab, var(--color-accent) 35%, transparent); }
+.form-control:disabled { background: var(--color-paper-2); color: var(--color-muted); }
+.form-label { font-weight: 600; color: var(--color-navy); }
+
+/* --- Alerts: hairline border all round, no side stripe --- */
+.alert { border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+.alert-danger { background: var(--color-error-bg); color: var(--color-error-ink); }
+.alert-success { background: var(--color-success-bg); color: var(--color-success-ink); }
+
+/* --- Brand --- */
+.ae-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-sm);
+	font-family: var(--font-display), sans-serif;
+	font-weight: var(--display-weight);
+	font-size: var(--text-xl);
+	color: var(--color-surface);
+	text-decoration: none;
+}
+.ae-brand .ae-mark {
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: var(--radius-card);
+	background: var(--color-accent);
+	color: var(--color-navy-dark);
+	flex: 0 0 auto;
+}
+.ae-brand .ae-mark svg { width: 1.4rem; height: 1.4rem; }
+.ae-brand small {
+	display: block;
+	font-family: var(--font-body), sans-serif;
+	font-weight: 500;
+	font-size: var(--text-xs);
+	color: var(--color-accent);
+}
+.ae-brand--light { color: var(--color-navy); }
+
+/* --- Login: split screen --- */
+.ae-login { min-height: 100vh; }
+.ae-login-brand {
+	position: relative;
+	overflow: hidden;
+	background: var(--color-navy-dark);
+	color: var(--color-surface);
+}
+.ae-road-dash {
+	width: 56px;
+	height: 4px;
+	border-radius: var(--radius-pill);
+	background: var(--color-accent);
+}
+.ae-login-brand h1 { color: var(--color-surface); font-size: clamp(2rem, 4vw, 3rem); max-width: 14ch; }
+.ae-login-brand .lead { color: var(--color-navy-soft); }
+.ae-login-brand .ae-footnote { color: var(--color-navy-faint); }
+.ae-feature { display: flex; gap: var(--space-md); align-items: flex-start; padding-top: var(--space-md); }
+.ae-feature + .ae-feature { border-top: 1px solid color-mix(in oklab, var(--color-surface) 14%, transparent); }
+.ae-feature .ae-feature-icon {
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	flex: 0 0 auto;
+	border: 1px solid color-mix(in oklab, var(--color-accent) 55%, transparent);
+	border-radius: var(--radius-pill);
+	color: var(--color-accent);
+}
+.ae-feature .ae-feature-icon svg { width: 1.25rem; height: 1.25rem; }
+.ae-feature h2 { font-size: var(--text-lg); margin-bottom: var(--space-2xs); color: var(--color-surface); }
+.ae-feature p { color: var(--color-navy-soft); font-size: var(--text-md); }
+.ae-login-form { display: flex; align-items: center; justify-content: center; padding: var(--space-2xl) var(--space-lg); }
+.ae-login-card { width: min(100%, 26rem); }
+.ae-login-card h1 { font-size: var(--text-2xl); }
+.ae-demo-hint {
+	border: 1px dashed var(--color-rule);
+	border-radius: var(--radius-card);
+	padding: var(--space-sm) var(--space-md);
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+/* --- Home --- */
+.navbar-ae { background: var(--color-navy-dark); }
+/* Botones outline sobre la barra oscura: texto claro, no azul marino sobre azul marino. */
+.navbar-ae .btn-outline-ae {
+	--bs-btn-color: var(--color-surface);
+	--bs-btn-border-color: var(--color-navy-soft);
+	--bs-btn-hover-bg: var(--color-accent);
+	--bs-btn-hover-border-color: var(--color-accent);
+	--bs-btn-hover-color: var(--color-accent-ink);
+	--bs-btn-active-bg: var(--color-accent-dark);
+	--bs-btn-active-border-color: var(--color-accent-dark);
+	--bs-btn-active-color: var(--color-accent-ink);
+	--bs-btn-disabled-color: var(--color-navy-faint);
+	--bs-btn-disabled-border-color: var(--color-navy);
+}
+.navbar-ae .nav-link { color: var(--color-navy-soft); }
+.navbar-ae .nav-link:hover { color: var(--color-accent); }
+.ae-user-chip { display: inline-flex; align-items: center; gap: var(--space-sm); color: var(--color-surface); font-weight: 600; }
+.ae-avatar {
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border-radius: var(--radius-pill);
+	background: var(--color-accent);
+	color: var(--color-navy-dark);
+	font-weight: var(--display-weight);
+	text-transform: uppercase;
+}
+.badge-role { background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; }
+.ae-panel { background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius-card); height: 100%; }
+.ae-panel .ae-panel-head { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-lg) var(--space-lg) 0; }
+.ae-panel-icon {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	flex: 0 0 auto;
+	border-radius: var(--radius-card);
+	background: var(--color-navy);
+	color: var(--color-accent);
+}
+.ae-panel-icon svg { width: 1.5rem; height: 1.5rem; }
+.ae-panel h2 { font-size: var(--text-lg); margin: 0; }
+.ae-panel .ae-panel-body { padding: var(--space-sm) var(--space-lg) var(--space-lg); }
+.ae-panel p { color: var(--color-muted); }
+.ae-session-row { display: flex; justify-content: space-between; gap: var(--space-lg); padding: var(--space-xs) 0; border-bottom: 1px solid var(--color-paper-2); }
+.ae-session-row:last-child { border-bottom: 0; }
+.ae-session-row dt { color: var(--color-muted); font-weight: 500; }
+.ae-session-row dd { font-weight: 600; text-align: right; margin: 0; }
+.ae-footer { background: var(--color-navy-dark); color: var(--color-navy-soft); }
+
+/* --- User management --- */
+.ae-users-table { width: 100%; table-layout: fixed; }
+.ae-col-id { width: 8%; }
+.ae-col-usuario { width: 28%; }
+.ae-col-rol { width: 44%; }
+.ae-col-estado { width: 20%; }
+.ae-users-table th {
+	font-family: var(--font-display), sans-serif;
+	color: var(--color-navy);
+	border-bottom: 1px solid var(--color-rule);
+}
+.ae-users-table td { vertical-align: middle; }
+.ae-role-form { display: flex; align-items: center; gap: var(--space-sm); }
+.ae-role-select { width: auto; min-width: 7rem; }
+
+/* --- User menu (navbar dropdown) --- */
+.ae-user-menu-btn {
+	background: transparent;
+	border: 0;
+	padding: var(--space-xs) var(--space-sm);
+	color: var(--color-surface);
+}
+.ae-user-menu-btn:hover,
+.ae-user-menu-btn:focus-visible { background: var(--color-navy); color: var(--color-surface); }
+.ae-user-menu .dropdown-menu {
+	--bs-dropdown-bg: var(--color-surface);
+	--bs-dropdown-color: var(--color-ink);
+	--bs-dropdown-border-color: var(--color-rule);
+	--bs-dropdown-border-radius: var(--radius-card);
+	--bs-dropdown-link-color: var(--color-ink);
+	--bs-dropdown-link-hover-bg: var(--color-paper-2);
+	--bs-dropdown-link-hover-color: var(--color-navy);
+	--bs-dropdown-link-active-bg: var(--color-navy);
+	--bs-dropdown-link-active-color: var(--color-surface);
+	--bs-dropdown-header-color: var(--color-muted);
+}
+.ae-user-menu .dropdown-item { padding: var(--space-xs) var(--space-md); }
+/* El menú lo abre user-menu.js (clase .show), sin depender del JS de Bootstrap. */
+.ae-user-menu .dropdown-menu { display: none; }
+.ae-user-menu .dropdown-menu.show { display: block; }

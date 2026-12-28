@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Accede a tu área personal de la autoescuela: teoría, prácticas y preparación para el examen.">
+<title>Acceso · Autoescuela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container-fluid">
+	<div class="row ae-login">
+
+		<aside class="col-lg-6 d-none d-lg-flex flex-column justify-content-between ae-login-brand p-5">
+			<a class="ae-brand" th:href="@{/login}">
+				<span class="ae-mark" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5v6M3.8 10.5h5M15.2 10.5h5"/></svg>
+				</span>
+				<span>Autoescuela<small>Conducir con confianza</small></span>
+			</a>
+
+			<div>
+				<span class="ae-road-dash d-block mb-4" aria-hidden="true"></span>
+				<h1>Tu carné empieza aquí.</h1>
+				<p class="lead">Teoría, prácticas y acompañamiento hasta el examen, con instructores que explican el porqué, no solo el cómo.</p>
+
+				<div class="mt-5">
+					<div class="ae-feature">
+						<span class="ae-feature-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+						</span>
+						<div><h2>Teoría sin memorizar a ciegas</h2><p>Señales, normas y situaciones explicadas con ejemplos de la carretera real.</p></div>
+					</div>
+					<div class="ae-feature">
+						<span class="ae-feature-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.6-.4-1-1-1h-1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1c.6 0 1-.4 1-1V3a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v1c0 .6.4 1 1 1h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5c-.6 0-1 .4-1 1v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+						</span>
+						<div><h2>Prácticas a tu ritmo</h2><p>Vehículos adaptados a principiantes y rutas pensadas para perder el miedo al tráfico.</p></div>
+					</div>
+					<div class="ae-feature">
+						<span class="ae-feature-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+						</span>
+						<div><h2>Preparación para el examen</h2><p>Simulacros, feedback después de cada práctica y un plan claro hasta aprobar.</p></div>
+					</div>
+				</div>
+			</div>
+
+			<p class="mb-0 small ae-footnote">Autoescuela: acceso para alumnos y personal del centro</p>
+		</aside>
+
+		<main class="col-lg-6 ae-login-form">
+			<div class="ae-login-card">
+				<a class="ae-brand mb-4 d-lg-none" th:href="@{/login}">
+					<span class="ae-mark" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5v6M3.8 10.5h5M15.2 10.5h5"/></svg>
+					</span>
+					<span class="ae-brand--light">Autoescuela</span>
+				</a>
+
+				<h1>Inicia sesión</h1>
+				<p class="text-secondary mb-4">Accede a tu área personal de la autoescuela.</p>
+
+				<div th:if="${param.error}" class="alert alert-danger" role="alert">
+					Usuario o contraseña incorrectos. Revisa los datos e inténtalo de nuevo.
+				</div>
+				<div th:if="${param.logout}" class="alert alert-success" role="alert">
+					Sesión cerrada correctamente.
+				</div>
+				<div th:if="${param.registro}" class="alert alert-success" role="status">
+					Cuenta creada correctamente. Inicia sesión con tu usuario y contraseña.
+				</div>
+
+				<form th:action="@{/login}" method="post" novalidate>
+					<div class="mb-3">
+						<label class="form-label" for="username">Usuario</label>
+						<input class="form-control form-control-lg" type="text" id="username" name="username" autocomplete="username" autofocus required>
+					</div>
+					<div class="mb-4">
+						<label class="form-label" for="password">Contraseña</label>
+						<input class="form-control form-control-lg" type="password" id="password" name="password" autocomplete="current-password" required>
+					</div>
+					<button class="btn btn-ae btn-lg w-100" type="submit">Entrar</button>
+				</form>
+
+				<p class="ae-demo-hint mt-4 mb-0">
+					¿No tienes cuenta? <a th:href="@{/registro}">Regístrate</a>.
+				</p>
+				<p class="ae-demo-hint mt-3 mb-0">
+					Acceso de prueba: las cuentas de ejemplo están en el <strong>README</strong> del proyecto.
+				</p>
+			</div>
+		</main>
+	</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB0NN0y+UjscCm0m8Q81CBu9rdF/w0g0rBTwBR2W2R46dCmBk7MA" crossorigin="anonymous"></script>
+</body>
+</html>

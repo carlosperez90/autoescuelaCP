@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Área personal de la autoescuela: teoría, prácticas, examen y datos de tu sesión.">
+<title>Inicio · Autoescuela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<header>
+	<nav class="navbar navbar-expand navbar-ae" aria-label="Principal">
+		<div class="container">
+			<a class="ae-brand" th:href="@{/}">
+				<span class="ae-mark" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5v6M3.8 10.5h5M15.2 10.5h5"/></svg>
+				</span>
+				<span>Autoescuela<small>Conducir con confianza</small></span>
+			</a>
+			<div class="ms-auto d-flex align-items-center gap-3">
+				<a class="btn btn-outline-ae btn-sm" th:if="${isAdmin}" th:href="@{/admin/usuarios}">Gestión de usuarios</a>
+				<div class="dropdown ae-user-menu">
+					<button class="btn ae-user-chip ae-user-menu-btn dropdown-toggle" type="button" data-ae-dropdown-toggle aria-expanded="false" aria-controls="ae-user-dropdown">
+						<span class="ae-avatar" aria-hidden="true" th:text="${#strings.substring(username, 0, 1)}">U</span>
+						<span th:text="${username}">usuario</span>
+					</button>
+					<ul id="ae-user-dropdown" class="dropdown-menu dropdown-menu-end">
+						<li><a class="dropdown-item" th:href="@{/perfil}">Mi perfil</a></li>
+						<li><hr class="dropdown-divider"></li>
+						<li>
+							<form th:action="@{/logout}" method="post" class="m-0">
+								<button class="dropdown-item" type="submit">Cerrar sesión</button>
+							</form>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</nav>
+</header>
+
+<main class="container py-5 flex-grow-1">
+	<h1>Bienvenido, <span th:text="${username}">usuario</span></h1>
+	<p class="lead text-secondary">Sesión iniciada correctamente. Esto es lo que puedes hacer desde tu área:</p>
+
+	<div class="row g-4 mt-2">
+		<section class="col-md-6 col-xl-4">
+			<article class="ae-panel">
+				<div class="ae-panel-head">
+					<span class="ae-panel-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+					</span>
+					<h2>Teoría</h2>
+				</div>
+				<div class="ae-panel-body">
+					<p>Señales, prioridad, normas y examen oficial. El punto de partida antes de ponerte al volante.</p>
+				</div>
+			</article>
+		</section>
+
+		<section class="col-md-6 col-xl-4">
+			<article class="ae-panel">
+				<div class="ae-panel-head">
+					<span class="ae-panel-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.6-.4-1-1-1h-1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1c.6 0 1-.4 1-1V3a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v1c0 .6.4 1 1 1h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5c-.6 0-1 .4-1 1v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+					</span>
+					<h2>Prácticas</h2>
+				</div>
+				<div class="ae-panel-body">
+					<p>Conducción acompañada en circuito y en tráfico real, con un instructor que corrige en el momento.</p>
+				</div>
+			</article>
+		</section>
+
+		<section class="col-md-6 col-xl-4">
+			<article class="ae-panel">
+				<div class="ae-panel-head">
+					<span class="ae-panel-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+					</span>
+					<h2>Examen</h2>
+				</div>
+				<div class="ae-panel-body">
+					<p>Simulacros y preparación específica para el examen teórico y práctico de la DGT.</p>
+				</div>
+			</article>
+		</section>
+	</div>
+
+	<section class="ae-panel mt-4">
+		<div class="ae-panel-head">
+			<span class="ae-panel-icon" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+			</span>
+			<h2>Tu sesión</h2>
+		</div>
+		<div class="ae-panel-body">
+			<dl class="row mb-0">
+				<div class="col-sm-6">
+					<div class="ae-session-row"><dt>Usuario</dt><dd th:text="${username}">usuario</dd></div>
+				</div>
+				<div class="col-sm-6">
+					<div class="ae-session-row"><dt>Acceso</dt>
+						<dd>
+							<span class="badge badge-role" th:each="a : ${authorities}" th:text="${a.authority}">ROLE_USER</span>
+						</dd>
+					</div>
+				</div>
+				<div class="col-sm-6">
+					<div class="ae-session-row"><dt>Estado</dt><dd>Sesión iniciada</dd></div>
+				</div>
+				<div class="col-sm-6">
+					<div class="ae-session-row"><dt>Centro</dt><dd>Autoescuela</dd></div>
+				</div>
+			</dl>
+		</div>
+	</section>
+</main>
+
+<footer class="ae-footer py-4">
+	<div class="container d-flex flex-wrap justify-content-between gap-2">
+		<span>Autoescuela · Conducir con confianza</span>
+		<span class="small">Teoría, prácticas y examen</span>
+	</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB0NN0y+UjscCm0m8Q81CBu9rdF/w0g0rBTwBR2W2R46dCmBk7MA" crossorigin="anonymous"></script>
+<script th:src="@{/js/user-menu.js}"></script>
+</body>
+</html>

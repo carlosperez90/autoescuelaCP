@@ -71,6 +71,33 @@
 		</div>
 	</section>
 
+	<div class="row g-4 mt-0" th:if="${isAdmin}">
+		<div class="col-md-6">
+			<section class="ae-panel h-100">
+				<div class="ae-panel-head"><h2>Crear profesor</h2></div>
+				<div class="ae-panel-body">
+					<label class="form-label" for="nombreProfesor">Nombre del profesor</label>
+					<input class="form-control mb-3" type="text" id="nombreProfesor" name="nombreProfesor">
+					<label class="form-label" for="especialidad">Especialidad</label>
+					<input class="form-control" type="text" id="especialidad" name="especialidad">
+					<button type="button" class="btn btn-ae mt-3">Crear profesor</button>
+				</div>
+			</section>
+		</div>
+		<div class="col-md-6">
+			<section class="ae-panel h-100">
+				<div class="ae-panel-head"><h2>Crear alumno</h2></div>
+				<div class="ae-panel-body">
+					<label class="form-label" for="nombreAlumno">Nombre del alumno</label>
+					<input class="form-control mb-3" type="text" id="nombreAlumno" name="nombreAlumno">
+					<label class="form-label" for="profesor">Profesor asignado</label>
+					<input class="form-control" type="text" id="profesor" name="profesor">
+					<button type="button" class="btn btn-ae mt-3">Crear alumno</button>
+				</div>
+			</section>
+		</div>
+	</div>
+
 	<div class="mt-4">
 		<a class="btn btn-outline-ae" th:href="@{/}">Volver al inicio</a>
 	</div>

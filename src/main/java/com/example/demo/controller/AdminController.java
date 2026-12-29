@@ -28,6 +28,8 @@ public class AdminController {
 	@GetMapping("/usuarios")
 	public String usuarios(Authentication authentication, Model model) {
 		model.addAttribute("username", authentication.getName());
+		model.addAttribute("isAdmin", authentication.getAuthorities().stream()
+				.anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN")));
 		model.addAttribute("usuarios", usuarioRepository.findAllByOrderByIdAsc());
 		model.addAttribute("roles", Rol.values());
 		return "usuarios";

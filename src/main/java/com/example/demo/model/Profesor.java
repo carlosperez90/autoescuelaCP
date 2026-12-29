@@ -4,6 +4,12 @@ import jakarta.persistence.GenerationType;
 import jakarta.annotation.Generated;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import java.util.List;
+import java.util.ArrayList;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -20,8 +26,13 @@ public class Profesor {
 
  private String nombre;
 
- private String especialidad;
+ @ManyToMany
+ @JoinTable(
+    name = "profesor_especialidad",
+    joinColumns = @JoinColumn(name = "profesor_id")
 
+ )
  
+ private List<Especialidad> especialidades = new ArrayList<>();
 
 }

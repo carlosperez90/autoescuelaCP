@@ -30,6 +30,8 @@
 					</button>
 					<ul id="ae-user-dropdown" class="dropdown-menu dropdown-menu-end">
 						<li><a class="dropdown-item" th:href="@{/perfil}">Mi perfil</a></li>
+						<li th:if="${isAdmin}"><button class="dropdown-item" type="button">Crear profesor</button></li>
+						<li th:if="${isAdmin}"><button class="dropdown-item" type="button">Crear alumno</button></li>
 						<li><hr class="dropdown-divider"></li>
 						<li>
 							<form th:action="@{/logout}" method="post" class="m-0">

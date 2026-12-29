@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear profesor · Autoescuela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="container py-5 col-md-6">
+	<section class="ae-panel h-100">
+		<div class="ae-panel-head"><h2>Crear profesor</h2></div>
+		<form class="ae-panel-body" method="post" th:action="@{/admin/crearProfesor}">
+			<label class="form-label" for="nombreProfesor">Nombre del profesor</label>
+			<input class="form-control mb-3" type="text" id="nombreProfesor" name="nombreProfesor" required>
+			<div class="row g-2 align-items-end">
+				<div class="col-sm">
+					<label class="form-label" for="especialidad">Especialidad</label>
+					<select class="form-select" id="especialidad">
+						<option th:each="tipo : ${especialidades}"
+						        th:value="${tipo}" th:text="${tipo}"></option>
+					</select>
+				</div>
+				<div class="col-sm">
+					<label class="form-label" for="carnet">Carnet</label>
+					<select class="form-select" id="carnet">
+						<option th:each="carnet : ${carnets}"
+						        th:value="${carnet}" th:text="${carnet}"></option>
+					</select>
+				</div>
+				<div class="col-sm-auto d-grid">
+					<button type="button" id="agregar" class="btn btn-outline-ae">Añadir</button>
+				</div>
+			</div>
+			<p class="form-text" id="aviso" role="status">Añade al menos una especialidad con su carnet.</p>
+			<ul id="asignaciones" class="list-group" aria-label="Especialidades añadidas"></ul>
+			<button type="submit" id="crear" class="btn btn-ae mt-3 w-100" disabled>Crear profesor</button>
+		</form>
+	</section>
+</main>
+<script>
+	const especialidad = document.getElementById('especialidad');
+	const carnet = document.getElementById('carnet');
+	const lista = document.getElementById('asignaciones');
+	const aviso = document.getElementById('aviso');
+	const crear = document.getElementById('crear');
+	const agregar = document.getElementById('agregar');
+	const mensajeInicial = aviso.textContent;
+
+	agregar.addEventListener('click', () => {
+		const valor = especialidad.value + ':' + carnet.value;
+		const texto = especialidad.selectedOptions[0].text + ' · ' + carnet.value;
+		if (Array.from(lista.querySelectorAll('input')).some(campo => campo.value === valor)) {
+			aviso.textContent = texto + ' ya está en la lista.';
+			return;
+		}
+
+		const fila = document.createElement('li');
+		fila.className = 'list-group-item d-flex justify-content-between align-items-center';
+		const campo = document.createElement('input');
+		campo.type = 'hidden';
+		campo.name = 'especialidad';
+		campo.value = valor;
+
+		const quitar = document.createElement('button');
+		quitar.type = 'button';
+		quitar.className = 'btn btn-sm btn-outline-danger';
+		quitar.textContent = 'Quitar';
+		quitar.setAttribute('aria-label', 'Quitar ' + texto);
+		quitar.addEventListener('click', () => {
+			fila.remove();
+			crear.disabled = lista.childElementCount === 0;
+			aviso.textContent = crear.disabled ? mensajeInicial : 'Se ha quitado ' + texto + '.';
+			agregar.focus();
+		});
+
+		fila.append(texto, campo, quitar);
+		lista.append(fila);
+		crear.disabled = false;
+		aviso.textContent = 'Se ha añadido ' + texto + '.';
+	});
+</script>
+</body>
+</html>

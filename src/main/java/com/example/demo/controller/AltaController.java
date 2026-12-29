@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.model.Alumno;
 import com.example.demo.model.Profesor;
+import com.example.demo.model.TipoCarnet;
+import com.example.demo.model.TipoEspecialidad;
 import com.example.demo.repository.AlumnoRepository;
 import com.example.demo.repository.ProfesorRepository;
 
@@ -32,6 +34,18 @@ public class AltaController {
         return "perfil";
     }
 
+    @GetMapping("/mostrarProfesor")
+    public String mostrarCrearProfesor(Model model) {
+        model.addAttribute("especialidades", TipoEspecialidad.values());
+        model.addAttribute("carnets", TipoCarnet.values());
+        return "crearProfesor";
+    }
+
+    @GetMapping("/mostrarAlumno")
+    public String mostrarCrearAlumno(){
+        return "crearAlumno";
+    }
+
    @PostMapping("/crearProfesor")
    public String crearProfesor(@RequestParam String nombreProfesor,
                                 @RequestParam String especialidad) {
@@ -39,7 +53,7 @@ public class AltaController {
         Profesor profesor = new Profesor();
 
         profesor.setNombre(nombreProfesor);
-        profesor.setEspecialidad(especialidad);
+        //profesor.setEspecialidad(especialidad);
 
         profesorRepository.save(profesor);
 

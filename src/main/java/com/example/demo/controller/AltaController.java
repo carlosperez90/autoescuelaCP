@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.model.Alumno;
 import com.example.demo.model.Profesor;
+import com.example.demo.model.Especialidad;
 import com.example.demo.model.TipoCarnet;
 import com.example.demo.model.TipoEspecialidad;
 import com.example.demo.repository.AlumnoRepository;
@@ -20,6 +21,7 @@ public class AltaController {
     
     private final ProfesorRepository profesorRepository;
     private final AlumnoRepository alumnoRepository;
+    
 
     public AltaController(ProfesorRepository profesorRepository,
                           AlumnoRepository alumnoRepository) {

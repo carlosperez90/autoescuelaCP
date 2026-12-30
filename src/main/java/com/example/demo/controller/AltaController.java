@@ -1,5 +1,12 @@
 package com.example.demo.controller;
 
+import com.example.demo.model.Alumno;
+import com.example.demo.model.Profesor;
+import com.example.demo.model.TipoCarnet;
+import com.example.demo.model.TipoEspecialidad;
+import com.example.demo.repository.AlumnoRepository;
+import com.example.demo.repository.EspecialidadRepository;
+import com.example.demo.repository.ProfesorRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -7,31 +14,25 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import com.example.demo.model.Alumno;
-import com.example.demo.model.Profesor;
-import com.example.demo.model.Especialidad;
-import com.example.demo.model.TipoCarnet;
-import com.example.demo.model.TipoEspecialidad;
-import com.example.demo.repository.AlumnoRepository;
-import com.example.demo.repository.ProfesorRepository;
-
 @Controller
 @RequestMapping("/admin")
 public class AltaController {
-    
+
     private final ProfesorRepository profesorRepository;
     private final AlumnoRepository alumnoRepository;
-    
+    private final EspecialidadRepository especialidadRepository;
+
 
     public AltaController(ProfesorRepository profesorRepository,
-                          AlumnoRepository alumnoRepository) {
+                          AlumnoRepository alumnoRepository, EspecialidadRepository especialidadRepository) {
         this.profesorRepository = profesorRepository;
         this.alumnoRepository = alumnoRepository;
+        this.especialidadRepository = especialidadRepository;
     }
 
     @GetMapping("/mostrarProfesores")
-    public String mostrarProfesores(Model model){
-     
+    public String mostrarProfesores(Model model) {
+
         model.addAttribute("profesores", profesorRepository.findAll());
         return "perfil";
     }
@@ -44,12 +45,12 @@ public class AltaController {
     }
 
     @GetMapping("/mostrarAlumno")
-    public String mostrarCrearAlumno(){
+    public String mostrarCrearAlumno() {
         return "crearAlumno";
     }
 
-   @PostMapping("/crearProfesor")
-   public String crearProfesor(@RequestParam String nombreProfesor,
+    @PostMapping("/crearProfesor")
+    public String crearProfesor(@RequestParam String nombreProfesor,
                                 @RequestParam String especialidad) {
 
         Profesor profesor = new Profesor();
@@ -57,7 +58,18 @@ public class AltaController {
         profesor.setNombre(nombreProfesor);
         //profesor.setEspecialidad(especialidad);
 
-        profesorRepository.save(profesor);
+        Profesor profesorPersisted = profesorRepository.save(profesor);
+
+
+        String[] especialidades = especialidad.split(",");
+        for (String especialidadCarnet : especialidades) {
+            String[] arr = especialidadCarnet.split(":");
+            TipoEspecialidad nombre = TipoEspecialidad.valueOf(arr[0]);
+            TipoCarnet carnet = TipoCarnet.valueOf(arr[1]);
+            profesorPersisted.getEspecialidades()
+                    .addAll(especialidadRepository.findByNombreAndCarnet(nombre, carnet));
+        }
+        profesorRepository.save(profesorPersisted);
 
         return "redirect:/perfil";
     }
@@ -78,7 +90,6 @@ public class AltaController {
 
         return "redirect:/perfil";
     }
-
 
 
 }

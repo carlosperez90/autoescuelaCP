@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.SeleccionProfesorDTO;
 import com.example.demo.model.Alumno;
 import com.example.demo.model.Profesor;
 import com.example.demo.model.TipoCarnet;
@@ -30,18 +31,22 @@ public class AltaController {
         this.especialidadRepository = especialidadRepository;
     }
 
-    @GetMapping("/mostrarProfesores")
-    public String mostrarProfesores(Model model) {
+    @GetMapping("/guardarProfesores")
+public String mostrarProfesores(Model model) {
 
-        model.addAttribute("profesores", profesorRepository.findAll());
-        return "perfil";
-    }
+    model.addAttribute("profesores", profesorRepository.findAll());
+    model.addAttribute("especialidades", TipoEspecialidad.values());
+    model.addAttribute("carnets", TipoCarnet.values());
+    model.addAttribute("seleccion", new SeleccionProfesorDTO());
+
+    return "guardarProfesores";
+}
 
     @GetMapping("/mostrarProfesor")
     public String mostrarCrearProfesor(Model model) {
         model.addAttribute("especialidades", TipoEspecialidad.values());
         model.addAttribute("carnets", TipoCarnet.values());
-        return "crearProfesor";
+        return "crearProfesor2";
     }
 
     @GetMapping("/mostrarAlumno")
@@ -49,7 +54,7 @@ public class AltaController {
         return "crearAlumno";
     }
 
-    @PostMapping("/crearProfesor")
+    /*@PostMapping("/crearProfesor")
     public String crearProfesor(@RequestParam String nombreProfesor,
                                 @RequestParam String especialidad) {
 
@@ -72,7 +77,20 @@ public class AltaController {
         profesorRepository.save(profesorPersisted);
 
         return "redirect:/perfil";
+    }**/
+
+    @PostMapping("/crearProfesor2")
+    public String crearProfesor2(@RequestParam String nombreProfesor){
+        Profesor profesor = new Profesor();
+
+        profesor.setNombre(nombreProfesor);
+
+        Profesor profesorPersisted = profesorRepository.save(profesor);
+
+        return "redirect:/perfil";
     }
+
+
 
     @PostMapping("/crearAlumno")
     public String crearAlumno(@RequestParam String nombreAlumno,

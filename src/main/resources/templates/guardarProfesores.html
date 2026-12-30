@@ -15,23 +15,23 @@
 	<section class="ae-panel h-100">
 		<div class="ae-panel-head"><h2>Editar profesor</h2></div>
 
-		<form class="ae-panel-body" method="post" th:action="@{/admin/guardarProfesor}" th:object="${seleccion}">
-			<label class="form-label" for="profesorId">Profesor</label>
+		<form class="ae-panel-body" method="post" th:action="@{/admin/guardarProfesores}" th:object="${seleccionDTO}">
+			<label class="form-label" th:for="profesorId">Profesor</label>
 			<select class="form-select mb-3" th:field="*{profesorId}">
 				<option value="">Selecciona un profesor</option>
 				<option th:each="profesor : ${profesores}" th:value="${profesor.id}" th:text="${profesor.nombre}"></option>
 			</select>
 
-			<label class="form-label" for="especialidad">Especialidad</label>
+			<label class="form-label" th:for="especialidad">Especialidad</label>
 			<select class="form-select mb-3" th:field="*{especialidad}">
 				<option value="">Selecciona una especialidad</option>
-				<option th:each="tipo : ${especialidades}" th:value="${tipo}" th:text="${tipo}"></option>
+				<option th:each="especialidad : ${especialidades}" th:value="${especialidad}" th:text="${especialidad}"></option>
 			</select>
 
-			<label class="form-label" for="carnet">Carnet</label>
+			<label class="form-label" th:for="carnet">Carnet</label>
 			<select class="form-select mb-3" th:field="*{carnet}">
 				<option value="">Selecciona un carnet</option>
-				<option th:each="tipo : ${carnets}" th:value="${tipo}" th:text="${tipo}"></option>
+				<option th:each="carnet : ${carnets}" th:value="${carnet}" th:text="${carnet}"></option>
 			</select>
 
 			<button type="submit" id="crear" class="btn btn-ae mt-3 w-30 d-block mx-auto">Guardar profesor</button>
